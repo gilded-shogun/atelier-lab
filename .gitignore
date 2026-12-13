@@ -1,0 +1,9 @@
+target/
+.venv/
+__pycache__/
+*.pyc
+*.db*
+.env*
+.DS_Store
+.pulse-local/
+.ruff_cache/
