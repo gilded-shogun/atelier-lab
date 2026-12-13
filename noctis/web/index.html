@@ -1,0 +1,16 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NOCTIS / Ray Studio</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="row"><b class="brand"><i></i>NOCTIS</b><span class="tag">RUST / WASM</span></div><div class="row"><button id="theme" title="Сменить тему">◑ Тема</button><button id="save">↓ Сцена</button><button id="load">↑ Открыть</button><button class="hot" id="png">Экспорт PNG ↗</button></div></header>
+<main><article>
+<div class="between"><div><small>ПРОСТРАНСТВО / 01</small><h1 id="title">Chromatic Rift</h1></div><div class="row"><button id="pin">＋ Кадр A</button><button id="compare" disabled>Сравнить</button><button id="full" title="На весь экран">⛶</button></div></div>
+<section id="stage"><canvas id="output" width="960" height="540"></canvas><img id="old" alt="Кадр A" hidden><div id="divider" hidden></div><div class="hud"><span id="state">● Запуск</span><span id="res">960 × 540</span></div><div id="tips">Тяните для вращения · колесо для приближения</div></section>
+<div class="progress"><div id="bar"></div></div><div class="between metrics"><span id="stat"></span><span id="cpu"></span></div>
+<div class="between"><h2>Сцены</h2><button class="flat" id="shuffle">Случайный ракурс ↗</button></div><div id="shots"></div></article>
+<aside><div class="between"><h2>Инспектор</h2><button id="reset" class="flat">Сбросить ↺</button></div>
+<section><small>Материал сферы</small><div id="materials"></div></section>
+<div id="knobs"></div>
+<section><small>Рендер</small><div class="pair"><label>Размер<select id="width"><option value="640">640 px</option><option value="960" selected>960 px</option><option value="1280">HD</option><option value="1920">Full HD</option><option value="3840">4K UHD</option></select></label><label>Сэмплы<select id="passes"><option>4</option><option selected>24</option><option>64</option><option>128</option><option>256</option></select></label></div>
+<div class="row"><button id="pause">Ⅱ Пауза</button><button class="hot" id="run">Рендер ↗</button></div></section>
+<details><summary>Как это работает</summary><p>Каждый проход добавляет по лучу на пиксель. После смены камеры расчёт начинается заново. Для сравнения сохраните кадр A, измените сцену и включите сравнение. Двигайте разделитель курсором.</p><p>Для быстрого просмотра выберите 640 px, для печати — 4K. Экспорт сохраняет текущий результат без надписей.</p></details></aside></main>
+<footer><span>NOCTIS　/　CPU RAY TRACER</span><span>Работает локально　·　01.0</span></footer><dialog id="dialog"><form method="dialog"><p id="text"></p><button>Закрыть</button></form></dialog><input type="file" accept=".json" id="file" hidden>
+<script src="studio.js"></script></html>
