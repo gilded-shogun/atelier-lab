@@ -1,0 +1,28 @@
+<body style="margin:0;background:#131228"><canvas width="1700" height="1700"></canvas><script>
+let gl=document.querySelector('canvas').getContext('webgl',{preserveDrawingBuffer:true,alpha:true,antialias:true}),p=gl.createProgram()
+function shader(k,s){let a=gl.createShader(k);gl.shaderSource(a,s);gl.compileShader(a);if(!gl.getShaderParameter(a,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(a));gl.attachShader(p,a)}
+shader(gl.VERTEX_SHADER,`attribute vec3 pos,n; attribute float t;varying vec3 N,P;varying float u;
+void main(){N=n;P=pos;u=t;gl_Position=vec4(pos.xy/3.76,-pos.z*.19,1.);}`)
+shader(gl.FRAGMENT_SHADER,`precision highp float;varying vec3 N,P;varying float u;
+float band(float x,float w){return exp(-abs(x)*w);}
+void main(){
+vec3 V=normalize(vec3(-P.xy*.067,1.)),S=normalize(N);vec3 R=reflect(-V,S);float f=pow(1.-abs(dot(S,V)),2.);
+float y=R.y+.28*sin(R.x*4.+R.z*2.7+P.x*.42)+.24*R.z;
+vec3 c=mix(vec3(.035,.025,.11),vec3(.62,.67,.91),smoothstep(-.45,.49,y));
+c+=vec3(.58,.65,.79)*band(y-.53,7.)+vec3(.82,.83,1.)*band(y+.34,9.);
+c*=1.-.84*smoothstep(.15,.16,y)*(1.-smoothstep(.24,.26,y));
+c+=band(y+.6,4.)*vec3(.19,.28,.96)+band(y+.78,18.)*vec3(.73,.97,.15);
+c+=vec3(.81,.25,.63)*band(R.x+.82,7.)+band(R.x-.6,14.)*vec3(.63,.9,1.);
+c=mix(c,vec3(.76,.92,1.),f*.75);
+c*=.75+.25*smoothstep(-1.,1.,P.z);
+c*=.91+.09*cos(u*160.);
+gl_FragColor=vec4(c,1.);}`)
+gl.linkProgram(p);gl.useProgram(p);gl.enable(gl.DEPTH_TEST)
+let {cos,sin,PI}=Math,add=(a,b,k=1)=>a.map((x,i)=>x+k*b[i]),norm=a=>a.map(x=>x/Math.hypot(...a)),cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a]
+function axis(t){let x=sin(t)+2*sin(2*t),y=cos(t)-2*cos(2*t),z=-sin(3*t)*1.13,a=.38;return [cos(a)*x-sin(a)*y,sin(a)*x+cos(a)*y,z]}
+let data=[];function point(t,a){let pt=axis(t),T=norm(add(axis(t+.001),axis(t-.001),-1)),B=norm(cross(T,[0,0,1])),C=cross(B,T),N=add(B.map(x=>x*cos(a)),C,sin(a)),r=.696+.031*cos(t*160)+.034*sin(a*5+t*4);data.push(...add(pt,N,r),...norm(add(N,T,.29*sin(t*160))),t)}
+let M=1600,L=84;for(let i=0;i<M;i++)for(let j=0;j<=L;j++){point(i*PI*2/M,j*2*PI/L);point((i+1)*PI*2/M,j*2*PI/L)}
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW)
+for(let [n,o,s] of [['pos',0,3],['n',12,3],['t',24,1]]){let a=gl.getAttribLocation(p,n);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,s,gl.FLOAT,false,28,o)}
+for(let i=0;i<M;i++)gl.drawArrays(gl.TRIANGLE_STRIP,2*i*(L+1),2*(L+1))
+</script>
